@@ -17,7 +17,15 @@ st.set_page_config(
 # Load trained model
 @st.cache_resource
 def load_cnn_model():
-    return load_model("mnist_cnn_model.keras")
+    model_path = Path(__file__).parent / "mnist_cnn_model.keras"
+
+    if not model_path.exists():
+        st.error("Model file not found!")
+        st.stop()
+
+    return load_model(str(model_path), compile=False)
+
+    # return load_model("mnist_cnn_model.keras")
 
 
 model = load_cnn_model()
